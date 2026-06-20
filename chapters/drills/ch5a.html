@@ -1,0 +1,435 @@
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/css/drills.css"><script defer src="../../assets/js/drills.js"></script>
+<title>Drill chapter 5a</title>
+
+<script>
+function swapRows(){
+  var row = document.getElementById("questions").rows;
+  var rC = row.length;
+  var tBody = row[0].parentNode;
+  for(i=0;i<rC;i++){
+    tBody.insertBefore(row[Math.ceil(Math.random()*(rC-1))],row[i]);
+  }
+}
+window.onload=swapRows;
+</script>
+
+<script>
+  var scores = new Array(31);
+  var numberOfTrys = new Array(31).fill(1);
+  var sum = scores.reduce(function(a, b) { return a + b; }, 0);
+  function testAnswer(questionNumber,answer){
+	var number = questionNumber;
+	if( document.getElementById('answerField' + number).value == answer) 	{
+	alert('recte! bene!!');
+	scores[number]=1;
+	document.getElementById('testAnswer' + number).disabled = true;
+	document.getElementById('displayGrade' + number).innerHTML = 'recte';
+	document.getElementById('displayGrade' + number).style.color = 'Green';}
+
+else{
+	alert('non recte.');
+	document.getElementById('displayGrade' + number).innerHTML = 'non recte';
+	document.getElementById('displayGrade' + number).style.color = 'Red';
+	if(numberOfTrys[number]==0){
+	document.getElementById('testAnswer' + number).disabled = true;}
+	else {numberOfTrys[number]=0;}
+	}
+}
+</script>
+</head>
+
+<body>
+<H1>Chapter 5, Drill a: Drill personal endings of verbs.</H1>
+
+<p>For each Latin verb, provide the requested form.<p>
+Example:<br>
+<b>audio (we)</b> <FONT COLOR="maroon">  Answer:</FONT> <b>audimus</b>.<P>
+
+<FORM>
+<TABLE BORDER=0 id="questions">
+<tr><td><b><b>specto (I) </b></td>
+<td><input id="answerField0" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer0" type="button" value="Test your answer" onClick="
+testAnswer(0,'specto');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('specto');
+	document.getElementById('testAnswer0').disabled = true;"> 
+
+<b id="displayGrade0";"></b>
+
+</td></tr>
+
+<tr><td><b><b>iuvo (you, singular) </b></td>
+<td><input id="answerField1" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer1" type="button" value="Test your answer" onClick="
+testAnswer(1,'iuvas');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('iuvas');
+	document.getElementById('testAnswer1').disabled = true;"> 
+
+<b id="displayGrade1";"></b>
+
+</td></tr>
+
+<tr><td><b><b>intro (she) </b></td>
+<td><input id="answerField2" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer2" type="button" value="Test your answer" onClick="
+testAnswer(2,'intrat');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('intrat');
+	document.getElementById('testAnswer2').disabled = true;"> 
+
+<b id="displayGrade2";"></b>
+
+</td></tr>
+
+<tr><td><b><b>laudo (we) </b></td>
+<td><input id="answerField3" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer3" type="button" value="Test your answer" onClick="
+testAnswer(3,'laudamus');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('laudamus');
+	document.getElementById('testAnswer3').disabled = true;"> 
+
+<b id="displayGrade3";"></b>
+
+</td></tr>
+
+<tr><td><b><b>rogo (you, plural) </b></td>
+<td><input id="answerField4" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer4" type="button" value="Test your answer" onClick="
+testAnswer(4,'rogatis');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('rogatis');
+	document.getElementById('testAnswer4').disabled = true;"> 
+
+<b id="displayGrade4";"></b>
+
+</td></tr>
+
+<tr><td><b><b>clamo (they) </b></td>
+<td><input id="answerField5" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer5" type="button" value="Test your answer" onClick="
+testAnswer(5,'clamant');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('clamant');
+	document.getElementById('testAnswer5').disabled = true;"> 
+
+<b id="displayGrade5";"></b>
+
+</td></tr>
+
+<tr><td><b><b>maneo (I) </b></td>
+<td><input id="answerField6" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer6" type="button" value="Test your answer" onClick="
+testAnswer(6,'maneo');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('maneo');
+	document.getElementById('testAnswer6').disabled = true;"> 
+
+<b id="displayGrade6";"></b>
+
+</td></tr>
+
+<tr><td><b><b>respondeo (you, singular) </b></td>
+<td><input id="answerField7" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer7" type="button" value="Test your answer" onClick="
+testAnswer(7,'respondes');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('respondes');
+	document.getElementById('testAnswer7').disabled = true;"> 
+
+<b id="displayGrade7";"></b>
+
+</td></tr>
+
+<tr><td><b><b>dico (we) </b></td>
+<td><input id="answerField8" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer8" type="button" value="Test your answer" onClick="
+testAnswer(8,'dicimus');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('dicimus');
+	document.getElementById('testAnswer8').disabled = true;"> 
+
+<b id="displayGrade8";"></b>
+
+</td></tr>
+
+<tr><td><b><b>iaceo (you, plural) </b></td>
+<td><input id="answerField9" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer9" type="button" value="Test your answer" onClick="
+testAnswer(9,'iacetis');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('iacetis');
+	document.getElementById('testAnswer9').disabled = true;"> 
+
+<b id="displayGrade9";"></b>
+
+</td></tr>
+
+<tr><td><b><b>trado (they) </b></td>
+<td><input id="answerField10" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer10" type="button" value="Test your answer" onClick="
+testAnswer(10,'tradunt');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('tradunt');
+	document.getElementById('testAnswer10').disabled = true;"> 
+
+<b id="displayGrade10";"></b>
+
+</td></tr>
+
+<tr><td><b><b>audio (he) </b></td>
+<td><input id="answerField11" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer11" type="button" value="Test your answer" onClick="
+testAnswer(11,'audit');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('audit');
+	document.getElementById('testAnswer11').disabled = true;"> 
+
+<b id="displayGrade11";"></b>
+
+</td></tr>
+
+<tr><td><b><b>accedo (I) </b></td>
+<td><input id="answerField12" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer12" type="button" value="Test your answer" onClick="
+testAnswer(12,'accedo');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('accedo');
+	document.getElementById('testAnswer12').disabled = true;"> 
+
+<b id="displayGrade12";"></b>
+
+</td></tr>
+
+<tr><td><b><b>emo (you, singular) </b></td>
+<td><input id="answerField13" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer13" type="button" value="Test your answer" onClick="
+testAnswer(13,'emis');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('emis');
+	document.getElementById('testAnswer13').disabled = true;"> 
+
+<b id="displayGrade13";"></b>
+
+</td></tr>
+
+<tr><td><b><b>pono (she) </b></td>
+<td><input id="answerField14" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer14" type="button" value="Test your answer" onClick="
+testAnswer(14,'ponit');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('ponit');
+	document.getElementById('testAnswer14').disabled = true;"> 
+
+<b id="displayGrade14";"></b>
+
+</td></tr>
+
+<tr><td><b><b>ascendo (we) </b></td>
+<td><input id="answerField15" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer15" type="button" value="Test your answer" onClick="
+testAnswer(15,'ascendimus');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('ascendimus');
+	document.getElementById('testAnswer15').disabled = true;"> 
+
+<b id="displayGrade15";"></b>
+
+</td></tr>
+
+<tr><td><b><b>curro (they) </b></td>
+<td><input id="answerField16" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer16" type="button" value="Test your answer" onClick="
+testAnswer(16,'currunt');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('currunt');
+	document.getElementById('testAnswer16').disabled = true;"> 
+
+<b id="displayGrade16";"></b>
+
+</td></tr>
+
+<tr><td><b><b>do (I) </b></td>
+<td><input id="answerField17" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer17" type="button" value="Test your answer" onClick="
+testAnswer(17,'do');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('do');
+	document.getElementById('testAnswer17').disabled = true;"> 
+
+<b id="displayGrade17";"></b>
+
+</td></tr>
+
+<tr><td><b><b>audio (you, singular) </b></td>
+<td><input id="answerField18" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer18" type="button" value="Test your answer" onClick="
+testAnswer(18,'audis');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('audis');
+	document.getElementById('testAnswer18').disabled = true;"> 
+
+<b id="displayGrade18";"></b>
+
+</td></tr>
+
+<tr><td><b><b>trado (he) </b></td>
+<td><input id="answerField19" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer19" type="button" value="Test your answer" onClick="
+testAnswer(19,'tradit');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('tradit');
+	document.getElementById('testAnswer19').disabled = true;"> 
+
+<b id="displayGrade19";"></b>
+
+</td></tr>
+
+<tr><td><b><b>dormio (we) </b></td>
+<td><input id="answerField20" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer20" type="button" value="Test your answer" onClick="
+testAnswer(20,'dormimus');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('dormimus');
+	document.getElementById('testAnswer20').disabled = true;"> 
+
+<b id="displayGrade20";"></b>
+
+</td></tr>
+
+<tr><td><b><b>advenio (you, plural) </b></td>
+<td><input id="answerField21" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer21" type="button" value="Test your answer" onClick="
+testAnswer(21,'advenitis');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('advenitis');
+	document.getElementById('testAnswer21').disabled = true;"> 
+
+<b id="displayGrade21";"></b>
+
+</td></tr>
+
+<tr><td><b><b>curo (they) </b></td>
+<td><input id="answerField22" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer22" type="button" value="Test your answer" onClick="
+testAnswer(22,'curant');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('curant');
+	document.getElementById('testAnswer22').disabled = true;"> 
+
+<b id="displayGrade22";"></b>
+
+</td></tr>
+
+<tr><td><b><b>curro (I) </b></td>
+<td><input id="answerField23" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer23" type="button" value="Test your answer" onClick="
+testAnswer(23,'curro');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('curro');
+	document.getElementById('testAnswer23').disabled = true;"> 
+
+<b id="displayGrade23";"></b>
+
+</td></tr>
+
+<tr><td><b><b>curro (they) </b></td>
+<td><input id="answerField24" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer24" type="button" value="Test your answer" onClick="
+testAnswer(24,'currunt');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('currunt');
+	document.getElementById('testAnswer24').disabled = true;"> 
+
+<b id="displayGrade24";"></b>
+
+</td></tr>
+
+<tr><td><b><b>sum (I) </b></td>
+<td><input id="answerField25" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer25" type="button" value="Test your answer" onClick="
+testAnswer(25,'sum');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('sum');
+	document.getElementById('testAnswer25').disabled = true;"> 
+
+<b id="displayGrade25";"></b>
+
+</td></tr>
+
+<tr><td><b><b>sum (they) </b></td>
+<td><input id="answerField26" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer26" type="button" value="Test your answer" onClick="
+testAnswer(26,'sunt');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('sunt');
+	document.getElementById('testAnswer26').disabled = true;"> 
+
+<b id="displayGrade26";"></b>
+
+</td></tr>
+
+<tr><td><b><b>sum (you, singular) </b></td>
+<td><input id="answerField27" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer27" type="button" value="Test your answer" onClick="
+testAnswer(27,'es');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('es');
+	document.getElementById('testAnswer27').disabled = true;"> 
+
+<b id="displayGrade27";"></b>
+
+</td></tr>
+
+<tr><td><b><b>sum (she) </b></td>
+<td><input id="answerField28" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer28" type="button" value="Test your answer" onClick="
+testAnswer(28,'est');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('est');
+	document.getElementById('testAnswer28').disabled = true;"> 
+
+<b id="displayGrade28";"></b>
+
+</td></tr>
+
+<tr><td><b><b>sum (we) </b></td>
+<td><input id="answerField29" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer29" type="button" value="Test your answer" onClick="
+testAnswer(29,'sumus');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('sumus');
+	document.getElementById('testAnswer29').disabled = true;"> 
+
+<b id="displayGrade29";"></b>
+
+</td></tr>
+
+<tr><td><b><b>sum (you, plural) </b></td>
+<td><input id="answerField30" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer30" type="button" value="Test your answer" onClick="
+testAnswer(30,'estis');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('estis');
+	document.getElementById('testAnswer30').disabled = true;"> 
+
+<b id="displayGrade30";"></b>
+
+</td></tr>
+
+</table>
+</FORM>
+
+<button onclick="sum = scores.reduce(function(a, b) { return a + b; }, 0);alert('You scored ' + sum + '/31 \nRemember to write this score on your homework form!')">Calculate Score</button>
+<p>
+Go to the <a href="ch5b.html">next</a> exercise.<p>
+<P>
+
+<P>&nbsp<P>&nbsp<P>
+
+
+</body>
+</html>

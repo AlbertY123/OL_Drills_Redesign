@@ -1,0 +1,258 @@
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/css/drills.css"><script defer src="../../assets/js/drills.js"></script>
+<title>Drill chapter 3a</title>
+
+<script>
+function swapRows(){
+  var row = document.getElementById("questions").rows;
+  var rC = row.length;
+  var tBody = row[0].parentNode;
+  for(i=0;i<rC;i++){
+    tBody.insertBefore(row[Math.ceil(Math.random()*(rC-1))],row[i]);
+  }
+}
+window.onload=swapRows;
+</script>
+
+<script>
+  var scores = new Array(16);
+  var numberOfTrys = new Array(16).fill(1);
+  var sum = scores.reduce(function(a, b) { return a + b; }, 0);
+  function testAnswer(questionNumber,answer){
+	var number = questionNumber;
+	if( document.getElementById('answerField' + number).value == answer) 	{
+	alert('recte! bene!!');
+	scores[number]=1;
+	document.getElementById('testAnswer' + number).disabled = true;
+	document.getElementById('displayGrade' + number).innerHTML = 'recte';
+	document.getElementById('displayGrade' + number).style.color = 'Green';}
+
+else{
+	alert('non recte.');
+	document.getElementById('displayGrade' + number).innerHTML = 'non recte';
+	document.getElementById('displayGrade' + number).style.color = 'Red';
+	if(numberOfTrys[number]==0){
+	document.getElementById('testAnswer' + number).disabled = true;}
+	else {numberOfTrys[number]=0;}
+	}
+}
+</script>
+</head>
+
+<body>
+<H1>Chapter 3, Drill a: Drill forming accusatives in first and second declensions</H1>
+
+<p>
+<p>Each Latin noun below is either a first- or second-declension noun.  
+For each one, provided in the nominative, give its accusative.<p>
+Example <br>
+<b>terra</b>  <FONT COLOR="maroon">Answer:</FONT> <b>terram</b>.<P>
+Type the answers in the boxes beside the Latin sentence.<p>
+
+<FORM>
+<TABLE BORDER=0 id="questions">
+<tr><td><b>terra</b> </td>
+<td><input id="answerField0" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer0" type="button" value="Test your answer" onClick="
+testAnswer(0,'terram');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('terram');
+	document.getElementById('testAnswer0').disabled = true;"> 
+
+<b id="displayGrade0";"></b>
+
+</td></tr>
+
+<tr><td><b>cibus</b> </td>
+<td><input id="answerField1" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer1" type="button" value="Test your answer" onClick="
+testAnswer(1,'cibum');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('cibum');
+	document.getElementById('testAnswer1').disabled = true;"> 
+
+<b id="displayGrade1";"></b>
+
+</td></tr>
+
+<tr><td><b>ager</b> </td>
+<td><input id="answerField2" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer2" type="button" value="Test your answer" onClick="
+testAnswer(2,'agrum');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('agrum');
+	document.getElementById('testAnswer2').disabled = true;"> 
+
+<b id="displayGrade2";"></b>
+
+</td></tr>
+
+<tr><td><b>filius</b> </td>
+<td><input id="answerField3" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer3" type="button" value="Test your answer" onClick="
+testAnswer(3,'filium');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('filium');
+	document.getElementById('testAnswer3').disabled = true;"> 
+
+<b id="displayGrade3";"></b>
+
+</td></tr>
+
+<tr><td><b>filia</b> </td>
+<td><input id="answerField4" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer4" type="button" value="Test your answer" onClick="
+testAnswer(4,'filiam');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('filiam');
+	document.getElementById('testAnswer4').disabled = true;"> 
+
+<b id="displayGrade4";"></b>
+
+</td></tr>
+
+<tr><td><b>colonus</b> </td>
+<td><input id="answerField5" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer5" type="button" value="Test your answer" onClick="
+testAnswer(5,'colonum');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('colonum');
+	document.getElementById('testAnswer5').disabled = true;"> 
+
+<b id="displayGrade5";"></b>
+
+</td></tr>
+
+<tr><td><b>puer</b> </td>
+<td><input id="answerField6" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer6" type="button" value="Test your answer" onClick="
+testAnswer(6,'puerum');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('puerum');
+	document.getElementById('testAnswer6').disabled = true;"> 
+
+<b id="displayGrade6";"></b>
+
+</td></tr>
+
+<tr><td><b>via</b> </td>
+<td><input id="answerField7" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer7" type="button" value="Test your answer" onClick="
+testAnswer(7,'viam');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('viam');
+	document.getElementById('testAnswer7').disabled = true;"> 
+
+<b id="displayGrade7";"></b>
+
+</td></tr>
+
+<tr><td><b>puella</b> </td>
+<td><input id="answerField8" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer8" type="button" value="Test your answer" onClick="
+testAnswer(8,'puellam');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('puellam');
+	document.getElementById('testAnswer8').disabled = true;"> 
+
+<b id="displayGrade8";"></b>
+
+</td></tr>
+
+<tr><td><b>Scintilla</b> </td>
+<td><input id="answerField9" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer9" type="button" value="Test your answer" onClick="
+testAnswer(9,'Scintillam');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('Scintillam');
+	document.getElementById('testAnswer9').disabled = true;"> 
+
+<b id="displayGrade9";"></b>
+
+</td></tr>
+
+<tr><td><b>Horatia</b> </td>
+<td><input id="answerField10" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer10" type="button" value="Test your answer" onClick="
+testAnswer(10,'Horatiam');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('Horatiam');
+	document.getElementById('testAnswer10').disabled = true;"> 
+
+<b id="displayGrade10";"></b>
+
+</td></tr>
+
+<tr><td><b>aqua</b> </td>
+<td><input id="answerField11" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer11" type="button" value="Test your answer" onClick="
+testAnswer(11,'aquam');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('aquam');
+	document.getElementById('testAnswer11').disabled = true;"> 
+
+<b id="displayGrade11";"></b>
+
+</td></tr>
+
+<tr><td><b>fabula</b> </td>
+<td><input id="answerField12" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer12" type="button" value="Test your answer" onClick="
+testAnswer(12,'fabulam');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('fabulam');
+	document.getElementById('testAnswer12').disabled = true;"> 
+
+<b id="displayGrade12";"></b>
+
+</td></tr>
+
+<tr><td><b>casa</b> </td>
+<td><input id="answerField13" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer13" type="button" value="Test your answer" onClick="
+testAnswer(13,'casam');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('casam');
+	document.getElementById('testAnswer13').disabled = true;"> 
+
+<b id="displayGrade13";"></b>
+
+</td></tr>
+
+<tr><td><b>femina</b> </td>
+<td><input id="answerField14" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer14" type="button" value="Test your answer" onClick="
+testAnswer(14,'feminam');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('feminam');
+	document.getElementById('testAnswer14').disabled = true;"> 
+
+<b id="displayGrade14";"></b>
+
+</td></tr>
+
+<tr><td><b>Quintus</b> </td>
+<td><input id="answerField15" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer15" type="button" value="Test your answer" onClick="
+testAnswer(15,'Quintum');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('Quintum');
+	document.getElementById('testAnswer15').disabled = true;"> 
+
+<b id="displayGrade15";"></b>
+
+</td></tr>
+
+</TABLE>
+</FORM>
+<button onclick="sum = scores.reduce(function(a, b) { return a + b; }, 0);alert('You scored ' + sum + '/16 \nRemember to write this score on your homework form!')">Calculate Score</button>
+
+
+<p>
+Go to the <a href="ch3b.html">next</a> exercise.<P>
+
+<P>&nbsp<P>&nbsp<P>
+
+
+</body>
+</html>

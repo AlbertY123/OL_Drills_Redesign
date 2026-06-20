@@ -1,0 +1,314 @@
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/css/drills.css"><script defer src="../../assets/js/drills.js"></script>
+<title>Drill chapter 1a</title>
+
+<script>
+function swapRows(){
+  var row = document.getElementById("questions").rows;
+  var rC = row.length;
+  var tBody = row[0].parentNode;
+  for(i=0;i<rC;i++){
+    tBody.insertBefore(row[Math.ceil(Math.random()*(rC-1))],row[i]);
+  }
+}
+window.onload=swapRows;
+</script>
+
+<script>
+  var scores = new Array(11);
+  var sum = scores.reduce(function(a, b) { return a + b; }, 0);
+</script>
+</head>
+
+
+<body>
+<H1>Chapter 1, Drill a: Identifying sentence patterns</H1>
+
+<p>
+<form><p>
+Each of the following short Latin sentences is in one of two basic sentence patterns covered in Chapter 1.  Identify the pattern by choosing SV for sentences with a subject and action verb; choose SVC for sentences consisting of a subject, a linking verb, and a complement (predicate noun or predicate adjective).  If you choose the right answer, you will be told: "recte! bene!" (correct! good!)  If you choose the wrong answer, you will be told: "non recte" (not correct).
+<p>Examples: <br>
+<FONT COLOR="maroon">Question:</FONT> <B>Quintus est puer.</b>  <FONT COLOR="maroon"> Answer:</FONT> SVC (<b>Quintus</b> is subject; <b>est</b>, "is" or "he is", is the linking verb; <b>puer</b> is complement, meaning that Quintus = puer.)<br>
+<FONT COLOR="maroon">Question:</FONT> <B>Quintus in Apulia habitat.</B>  <FONT COLOR="maroon"> Answer:</FONT> SV (<b>Quintus</b> is subject; <b>in Apulia</b> is a prepositional phrase and thus neither subject, verb, nor complement; <b>habitat</b> is an action verb; there is no complement.)<p>Click on the button with the correct answer.<p>
+
+<table border=0 id="questions">
+<tr><td><b>Scintilla est femina Romana.</b> </td>
+<td>
+<INPUT id="primaryButton0" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton0").disabled = true;
+	document.getElementById("secondaryButton0").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong0").innerHTML = "non recte";'> 
+<INPUT id="secondaryButton0" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton0").disabled = true;
+	document.getElementById("secondaryButton0").disabled = true;
+	scores[0]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight0").innerHTML = "recte";'> 
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton0").disabled = true;
+	document.getElementById("secondaryButton0").disabled = true;
+	alert("SVC")'> 
+
+<b id="displayRight0" style="color:Green;"></b>
+<b id="displayWrong0" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>Scintilla in casa laborat.</b> </td>
+<td>
+<INPUT id="primaryButton1" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton1").disabled = true;
+	document.getElementById("secondaryButton1").disabled = true;
+	scores[1]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight1").innerHTML = "recte";'> 
+<INPUT id="secondaryButton1" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton1").disabled = true;
+	document.getElementById("secondaryButton1").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong1").innerHTML = "non recte";'>  
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton1").disabled = true;
+	document.getElementById("secondaryButton1").disabled = true;
+	alert("SV")'> 
+
+<b id="displayRight1" style="color:Green;"></b>
+<b id="displayWrong1" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>puella in casa non ambulat.</b> </td>
+<td>
+<INPUT id="primaryButton2" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton2").disabled = true;
+	document.getElementById("secondaryButton2").disabled = true;
+	scores[2]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight2").innerHTML = "recte";'> 
+<INPUT id="secondaryButton2" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton2").disabled = true;
+	document.getElementById("secondaryButton2").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong2").innerHTML = "non recte";'>  
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton2").disabled = true;
+	document.getElementById("secondaryButton2").disabled = true;
+	alert("SV")'> 
+
+<b id="displayRight2" style="color:Green;"></b>
+<b id="displayWrong2" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>puella fessa est.</b> </td>
+<td>
+<INPUT id="primaryButton3" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton3").disabled = true;
+	document.getElementById("secondaryButton3").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong3").innerHTML = "non recte";'> 
+<INPUT id="secondaryButton3" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton3").disabled = true;
+	document.getElementById("secondaryButton3").disabled = true;
+	scores[3]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight3").innerHTML = "recte";'> 
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton3").disabled = true;
+	document.getElementById("secondaryButton3").disabled = true;
+	alert("SVC")'> 
+
+<b id="displayRight3" style="color:Green;"></b>
+<b id="displayWrong3" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>cena non est parata.</b> </td>
+<td>
+<INPUT id="primaryButton4" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton4").disabled = true;
+	document.getElementById("secondaryButton4").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong4").innerHTML = "non recte";'> 
+<INPUT id="secondaryButton4" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton4").disabled = true;
+	document.getElementById("secondaryButton4").disabled = true;
+	scores[4]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight4").innerHTML = "recte";'> 
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton4").disabled = true;
+	document.getElementById("secondaryButton4").disabled = true;
+	alert("SVC")'> 
+
+<b id="displayRight4" style="color:Green;"></b>
+<b id="displayWrong4" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>puella fessa sed laeta est.</b> </td>
+<td>
+<INPUT id="primaryButton5" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton5").disabled = true;
+	document.getElementById("secondaryButton5").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong5").innerHTML = "non recte";'> 
+<INPUT id="secondaryButton5" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton5").disabled = true;
+	document.getElementById("secondaryButton5").disabled = true;
+	scores[5]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight5").innerHTML = "recte";'> 
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton5").disabled = true;
+	document.getElementById("secondaryButton5").disabled = true;
+	alert("SVC")'> 
+
+<b id="displayRight5" style="color:Green;"></b>
+<b id="displayWrong5" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>femina intrat.</b> </td>
+<td>
+<INPUT id="primaryButton6" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton6").disabled = true;
+	document.getElementById("secondaryButton6").disabled = true;
+	scores[6]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight6").innerHTML = "recte";'> 
+<INPUT id="secondaryButton6" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton6").disabled = true;
+	document.getElementById("secondaryButton6").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong6").innerHTML = "non recte";'>  
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton6").disabled = true;
+	document.getElementById("secondaryButton6").disabled = true;
+	alert("SV")'> 
+
+<b id="displayRight6" style="color:Green;"></b>
+<b id="displayWrong6" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>femina mox cenat.</b> </td>
+<td>
+<INPUT id="primaryButton7" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton7").disabled = true;
+	document.getElementById("secondaryButton7").disabled = true;
+	scores[7]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight7").innerHTML = "recte";'> 
+<INPUT id="secondaryButton7" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton7").disabled = true;
+	document.getElementById("secondaryButton7").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong7").innerHTML = "non recte";'>  
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton7").disabled = true;
+	document.getElementById("secondaryButton7").disabled = true;
+	alert("SV")'> 
+
+<b id="displayRight7" style="color:Green;"></b>
+<b id="displayWrong7" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>puella non ambulat.</b> </td>
+<td>
+<INPUT id="primaryButton8" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton8").disabled = true;
+	document.getElementById("secondaryButton8").disabled = true;
+	scores[8]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight8").innerHTML = "recte";'> 
+<INPUT id="secondaryButton8" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton8").disabled = true;
+	document.getElementById("secondaryButton8").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong8").innerHTML = "non recte";'>  
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton8").disabled = true;
+	document.getElementById("secondaryButton8").disabled = true;
+	alert("SV")'> 
+
+<b id="displayRight8" style="color:Green;"></b>
+<b id="displayWrong8" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>puella est parata.</b> </td>
+<td>
+<INPUT id="primaryButton9" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton9").disabled = true;
+	document.getElementById("secondaryButton9").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong9").innerHTML = "non recte";'> 
+<INPUT id="secondaryButton9" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton9").disabled = true;
+	document.getElementById("secondaryButton9").disabled = true;
+	scores[9]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight9").innerHTML = "recte";'> 
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton9").disabled = true;
+	document.getElementById("secondaryButton9").disabled = true;
+	alert("SVC")'> 
+
+<b id="displayRight9" style="color:Green;"></b>
+<b id="displayWrong9" style="color:Red;"></b>
+
+</td></tr>
+
+<tr><td><b>puella in casa non laborat.</b>  </td>
+<td>
+<INPUT id="primaryButton10" TYPE="button" VALUE="SV" 
+	onClick='document.getElementById("primaryButton10").disabled = true;
+	document.getElementById("secondaryButton10").disabled = true;
+	scores[10]=1;
+	alert("recte! bene!")
+	document.getElementById("displayRight10").innerHTML = "recte";'> 
+<INPUT id="secondaryButton10" TYPE="button" VALUE="SVC"
+	onClick='document.getElementById("primaryButton10").disabled = true;
+	document.getElementById("secondaryButton10").disabled = true;
+	alert("non recte")
+	document.getElementById("displayWrong10").innerHTML = "non recte";'>  
+<INPUT TYPE="button" value="Correct answer" onClick='
+
+	document.getElementById("primaryButton10").disabled = true;
+	document.getElementById("secondaryButton10").disabled = true;
+	alert("SV")'> 
+
+<b id="displayRight10" style="color:Green;"></b>
+<b id="displayWrong10" style="color:Red;"></b>
+
+</td></tr>
+
+</table>
+
+</FORM>
+
+<button onclick="sum = scores.reduce(function(a, b) { return a + b; }, 0);alert('You scored ' + sum + '/11 \nRemember to write this score on your homework form!')">Calculate Score</button>
+
+
+<p></p>
+
+Go to the <a href="ch1b.html">next</a> exercise.<p>
+
+<P>&nbsp<P>&nbsp<P>
+
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/css/drills.css"><script defer src="../../assets/js/drills.js"></script>
+<title>Drill chapter 4b</title>
+
+<script>
+function swapRows(){
+  var row = document.getElementById("questions").rows;
+  var rC = row.length;
+  var tBody = row[0].parentNode;
+  for(i=0;i<rC;i++){
+    tBody.insertBefore(row[Math.ceil(Math.random()*(rC-1))],row[i]);
+  }
+}
+window.onload=swapRows;
+</script><script>
+  var scores = new Array(11);
+  var numberOfTrys = new Array(11).fill(1);
+  var sum = scores.reduce(function(a, b) { return a + b; }, 0);
+  function testAnswer(questionNumber,answer){
+	var number = questionNumber;
+	if( document.getElementById('answerField' + number).value == answer) 	{
+	alert('recte! bene!!');
+	scores[number]=1;
+	document.getElementById('testAnswer' + number).disabled = true;
+	document.getElementById('displayGrade' + number).innerHTML = 'recte';
+	document.getElementById('displayGrade' + number).style.color = 'Green';}
+
+else{
+	alert('non recte.');
+	document.getElementById('displayGrade' + number).innerHTML = 'non recte';
+	document.getElementById('displayGrade' + number).style.color = 'Red';
+	if(numberOfTrys[number]==0){
+	document.getElementById('testAnswer' + number).disabled = true;}
+	else {numberOfTrys[number]=0;}
+	}
+}
+</script>
+</head>
+
+<body>
+<H1>Chapter 4, Drill b: Drill noun and adjective plural forms.</H1>
+
+<p>For each singular noun and adjective pair, provide the plural form, in the same case.<p>
+Example:<br>
+<b>terram magnam</b> <FONT COLOR="maroon">  Answer:</FONT> <b>terras magnas</b>.<P>
+
+<FORM>
+<TABLE BORDER=0 id="questions">
+<tr><td><b>terra magna </b> </td>
+<td><input id="answerField0" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer0" type="button" value="Test your answer" onClick="
+testAnswer(0,'terrae magnae');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('terrae magnae');
+	document.getElementById('testAnswer0').disabled = true;"> 
+
+<b id="displayGrade0";"></b>
+
+</td></tr>
+
+<tr><td><b>amicus fessus </b> </td>
+<td><input id="answerField1" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer1" type="button" value="Test your answer" onClick="
+testAnswer(1,'amici fessi');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('amici fessi');
+	document.getElementById('testAnswer1').disabled = true;"> 
+
+<b id="displayGrade1";"></b>
+
+</td></tr>
+
+<tr><td><b>filiam miseram </b> </td>
+<td><input id="answerField2" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer2" type="button" value="Test your answer" onClick="
+testAnswer(2,'filias miseras');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('filias miseras');
+	document.getElementById('testAnswer2').disabled = true;"> 
+
+<b id="displayGrade2";"></b>
+
+</td></tr>
+
+<tr><td><b>multus ager </b> </td>
+<td><input id="answerField3" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer3" type="button" value="Test your answer" onClick="
+testAnswer(3,'multi agri');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('multi agri');
+	document.getElementById('testAnswer3').disabled = true;"> 
+
+<b id="displayGrade3";"></b>
+
+</td></tr>
+
+<tr><td><b>multum ludum </b> </td>
+<td><input id="answerField4" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer4" type="button" value="Test your answer" onClick="
+testAnswer(4,'multos ludos');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('multos ludos');
+	document.getElementById('testAnswer4').disabled = true;"> 
+
+<b id="displayGrade4";"></b>
+
+</td></tr>
+
+<tr><td><b>fessus colonus </b> </td>
+<td><input id="answerField5" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer5" type="button" value="Test your answer" onClick="
+testAnswer(5,'fessi coloni');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('fessi coloni');
+	document.getElementById('testAnswer5').disabled = true;"> 
+
+<b id="displayGrade5";"></b>
+
+</td></tr>
+
+<tr><td><b>puella anxia </b> </td>
+<td><input id="answerField6" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer6" type="button" value="Test your answer" onClick="
+testAnswer(6,'puellae anxiae');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('puellae anxiae');
+	document.getElementById('testAnswer6').disabled = true;"> 
+
+<b id="displayGrade6";"></b>
+
+</td></tr>
+
+<tr><td><b>aqua magna </b> </td>
+<td><input id="answerField7" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer7" type="button" value="Test your answer" onClick="
+testAnswer(7,'aquae magnae');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('aquae magnae');
+	document.getElementById('testAnswer7').disabled = true;"> 
+
+<b id="displayGrade7";"></b>
+
+</td></tr>
+
+<tr><td><b>puerum fessum </b> </td>
+<td><input id="answerField8" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer8" type="button" value="Test your answer" onClick="
+testAnswer(8,'pueros fessos');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('pueros fessos');
+	document.getElementById('testAnswer8').disabled = true;"> 
+
+<b id="displayGrade8";"></b>
+
+</td></tr>
+
+<tr><td><b>filius iratus </b> </td>
+<td><input id="answerField9" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer9" type="button" value="Test your answer" onClick="
+testAnswer(9,'filii irati');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('filii irati');
+	document.getElementById('testAnswer9').disabled = true;"> 
+
+<b id="displayGrade9";"></b>
+
+</td></tr>
+
+<tr><td><b>cenam paratam </b> </td>
+<td><input id="answerField10" TYPE="TEXT" SIZE="20"></td>
+<td><input id="testAnswer10" type="button" value="Test your answer" onClick="
+testAnswer(10,'cenas paratas');"> 
+<INPUT TYPE="button" value="Correct answer" onClick="
+	alert('cenas paratas');
+	document.getElementById('testAnswer10').disabled = true;"> 
+
+<b id="displayGrade10";"></b>
+
+</td></tr>
+
+</table>
+</FORM>
+<button onclick="sum = scores.reduce(function(a, b) { return a + b; }, 0);alert('You scored ' + sum + '/11 \nRemember to write this score on your homework form!')">Calculate Score</button>
+<p>
+Go to the <a href="ch4c.html">next</a> exercise.<br>
+Go to the <a href="ch4a.html">previous</a> exercise.<p>
+
+<P>&nbsp<P>&nbsp<P>
+
+
+</body>
+</html>

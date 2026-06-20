@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OL Drills — Oxford Latin Course</title>
+<meta name="description" content="Interactive Latin practice drills for the Oxford Latin Course — 54 chapters of exercises in cases, tenses, syntax and vocabulary.">
+<meta name="keywords" content="Oxford Latin, Oxford Latin Course, Latin drills, Latin exercises, online Latin, language drills">
+<meta name="author" content="CLRC Online — Online Latin Drills">
+<meta name="theme-color" content="#07060d">
+<meta property="og:title" content="OL Drills — Oxford Latin Course">
+<meta property="og:description" content="Interactive Latin practice drills for the Oxford Latin Course.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-0: #07060d;
+    --bg-1: #11091f;
+    --gold: #d4af37;
+    --gold-bright: #ffd86b;
+    --gold-pale: #fff5cc;
+    --crimson: #8b1e2d;
+    --crimson-bright: #c93a52;
+    --ink: #ece3cf;
+    --ink-mute: #b5a98a;
+    --sidebar: 340px;
+    --header: 58px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(ellipse 1200px 600px at 20% -10%, rgba(212,175,55,0.10), transparent 60%),
+      radial-gradient(ellipse 900px 700px at 110% 110%, rgba(139,30,45,0.18), transparent 55%),
+      linear-gradient(135deg, #07060d 0%, #11091f 50%, #1a0a14 100%);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    display: grid;
+    grid-template-rows: var(--header) 1fr;
+    grid-template-columns: var(--sidebar) 1fr;
+    grid-template-areas: "header header" "toc viewer";
+  }
+
+  /* ─── Header ─── */
+  header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 22px;
+    border-bottom: 1px solid rgba(212,175,55,0.22);
+    background: linear-gradient(180deg, rgba(10,7,22,0.85), rgba(10,7,22,0.55));
+    backdrop-filter: blur(12px);
+    z-index: 30;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand .logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    background: linear-gradient(180deg, var(--gold-pale), var(--gold-bright) 55%, var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(212,175,55,0.3);
+  }
+  .brand .tag {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--crimson-bright);
+  }
+  header .spacer { flex: 1; }
+  header .home {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    padding: 9px 16px;
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+  }
+  header .home:hover {
+    background: rgba(212,175,55,0.14);
+    color: var(--gold-bright);
+    box-shadow: 0 0 18px rgba(212,175,55,0.2);
+  }
+
+  /* ─── Hamburger (mobile only) ─── */
+  .menu-toggle {
+    display: none;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 4px;
+    background: rgba(212,175,55,0.05);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 18px; height: 2px;
+    background: var(--gold);
+    transform: translate(-50%,-50%);
+    transition: all 0.3s ease;
+  }
+  .menu-toggle span::before { transform: translate(-50%,-8px); }
+  .menu-toggle span::after  { transform: translate(-50%,6px); }
+
+  /* ─── Frames ─── */
+  #toc-frame, #viewer-frame { width: 100%; height: 100%; border: 0; background: transparent; }
+  #toc-frame {
+    grid-area: toc;
+    border-right: 1px solid rgba(212,175,55,0.22);
+    box-shadow: 8px 0 40px rgba(0,0,0,0.5);
+    z-index: 20;
+  }
+  #viewer-frame { grid-area: viewer; }
+
+  .scrim {
+    display: none;
+    position: fixed; inset: var(--header) 0 0 0;
+    background: rgba(3,2,6,0.6);
+    backdrop-filter: blur(2px);
+    z-index: 19;
+  }
+
+  /* ─── Mobile: sidebar becomes a drawer ─── */
+  @media (max-width: 820px) {
+    body { grid-template-columns: 1fr; grid-template-areas: "header" "viewer"; }
+    .menu-toggle { display: block; }
+    header .home { display: none; }
+    #toc-frame {
+      position: fixed;
+      top: var(--header); left: 0; bottom: 0;
+      width: min(86vw, 340px);
+      transform: translateX(-102%);
+      transition: transform 0.32s cubic-bezier(.2,.9,.3,1.2);
+    }
+    body.nav-open #toc-frame { transform: translateX(0); }
+    body.nav-open .scrim { display: block; }
+    body.nav-open .menu-toggle span { background: transparent; }
+    body.nav-open .menu-toggle span::before { transform: translate(-50%,-50%) rotate(45deg); }
+    body.nav-open .menu-toggle span::after  { transform: translate(-50%,-50%) rotate(-45deg); }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle chapter menu" aria-expanded="false"><span></span></button>
+    <a class="brand" href="pages/welcome.html" target="viewer" title="Home">
+      <span class="logo">OL DRILLS</span>
+      <span class="tag">Oxford Latin Course</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="home" href="pages/welcome.html" target="viewer">✦ Home</a>
+  </header>
+
+  <iframe id="toc-frame" src="pages/toc.html" title="Chapter index"></iframe>
+  <iframe id="viewer-frame" name="viewer" src="pages/welcome.html" title="Drill viewer"></iframe>
+  <div class="scrim" id="scrim"></div>
+
+  <script>
+    var body = document.body, toggle = document.getElementById('menuToggle'), scrim = document.getElementById('scrim');
+    function setNav(open){ body.classList.toggle('nav-open', open); toggle.setAttribute('aria-expanded', open); }
+    toggle.addEventListener('click', function(){ setNav(!body.classList.contains('nav-open')); });
+    scrim.addEventListener('click', function(){ setNav(false); });
+    // Close the drawer after a chapter/drill is chosen on mobile.
+    document.getElementById('viewer-frame').addEventListener('load', function(){ setNav(false); });
+  </script>
+</body>
+</html>
